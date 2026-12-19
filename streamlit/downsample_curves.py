@@ -71,13 +71,11 @@ out_path = os.path.join(OUT_DIR, "cate_vs_pe_sample.csv")
 cate_pe_sampled.to_csv(out_path, index=False)
 print(f"  Sampled:  {len(cate_pe_sampled):,} rows -> {out_path}")
 
-# 4. P(E) vs LATE scatter (section 3.3/3.4) - filter out negative LATE
+# 4. P(E) vs LATE scatter (section 3.3/3.4) - keep negative LATE so quadrant shares cover all users
 print("Loading pe_late_estimates.csv...")
 pe_late = pd.read_csv(os.path.join(RAW_DIR, "pe_late_estimates.csv"))
 print(f"  Original: {len(pe_late):,} rows")
-pe_late_pos = pe_late[pe_late["late_x"] >= 0]
-print(f"  After filtering negative LATE: {len(pe_late_pos):,} rows")
-pe_late_sampled = pe_late_pos.sample(n=min(10000, len(pe_late_pos)), random_state=42)
+pe_late_sampled = pe_late.sample(n=min(10000, len(pe_late)), random_state=42)
 out_path = os.path.join(OUT_DIR, "pe_late_sample.csv")
 pe_late_sampled.to_csv(out_path, index=False)
 print(f"  Sampled:  {len(pe_late_sampled):,} rows -> {out_path}")
