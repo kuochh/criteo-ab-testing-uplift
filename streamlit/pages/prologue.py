@@ -58,6 +58,6 @@ st.markdown(
     "3. **Act 3** estimates responsiveness using instrumental variables, completing the decomposition into two actionable scores per user."
 )
 st.caption(
-    "Scatter plots use a random subsample of 5,000 points for performance. "
+    "Scatter plots use a random subsample of 10,000 points for performance. "
     "All statistics and model results are computed on the full dataset."
 )

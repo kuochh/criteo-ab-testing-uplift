@@ -281,6 +281,13 @@ st.markdown(
     "of mechanism, we now have two dimensions that allow different actions for different types of users."
 )
 
+st.markdown(
+    "About 7% of users have a negative estimated LATE: the model predicts that seeing the ad "
+    "slightly lowers their chance of converting. They stay in the map because they are part of "
+    "the population being bid on. Any non-negative LATE threshold places them in Bid Low or Skip, "
+    "split roughly evenly between the two at the default thresholds."
+)
+
 st.markdown("""
 <table>
 <thead>
