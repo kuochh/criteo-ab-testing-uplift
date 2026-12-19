@@ -46,6 +46,15 @@ See the [Reachability-Responsiveness Map](https://criteo-ab-testing.streamlit.ap
 | `notebooks/03_exposure_late.ipynb` | IV decomposition into P(E) x LATE(X) |
 | `notebooks/appendix_learners.ipynb` | Hand-coded S/T/X/R-learner implementations |
 
+## Run Locally
+
+```bash
+pip install -r streamlit/requirements.txt
+streamlit run streamlit/app.py
+```
+
+Run from the repository root so the theme in `.streamlit/config.toml` is applied. The notebooks need the heavier analysis stack in `requirements-analysis.txt`.
+
 ## Tech Stack
 
 Polars · XGBoost · EconML · sklift · Streamlit · Plotly
