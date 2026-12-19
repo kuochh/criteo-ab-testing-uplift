@@ -63,22 +63,30 @@ else:
     print("Skipping cate_predictions_test.csv (not found)")
 
 # 4. CATE vs P(E) scatter (section 2.3)
-print("Loading cate_vs_pe.csv...")
-cate_pe = pd.read_csv(os.path.join(RAW_DIR, "cate_vs_pe.csv"))
-print(f"  Original: {len(cate_pe):,} rows")
-cate_pe_sampled = cate_pe.sample(n=min(10000, len(cate_pe)), random_state=42)
-out_path = os.path.join(OUT_DIR, "cate_vs_pe_sample.csv")
-cate_pe_sampled.to_csv(out_path, index=False)
-print(f"  Sampled:  {len(cate_pe_sampled):,} rows -> {out_path}")
+cate_pe_path = os.path.join(RAW_DIR, "cate_vs_pe.csv")
+if os.path.exists(cate_pe_path):
+    print("Loading cate_vs_pe.csv...")
+    cate_pe = pd.read_csv(cate_pe_path)
+    print(f"  Original: {len(cate_pe):,} rows")
+    cate_pe_sampled = cate_pe.sample(n=min(10000, len(cate_pe)), random_state=42)
+    out_path = os.path.join(OUT_DIR, "cate_vs_pe_sample.csv")
+    cate_pe_sampled.to_csv(out_path, index=False)
+    print(f"  Sampled:  {len(cate_pe_sampled):,} rows -> {out_path}")
+else:
+    print("Skipping cate_vs_pe.csv (not found)")
 
 # 4. P(E) vs LATE scatter (section 3.3/3.4) - keep negative LATE so quadrant shares cover all users
-print("Loading pe_late_estimates.csv...")
-pe_late = pd.read_csv(os.path.join(RAW_DIR, "pe_late_estimates.csv"))
-print(f"  Original: {len(pe_late):,} rows")
-pe_late_sampled = pe_late.sample(n=min(10000, len(pe_late)), random_state=42)
-out_path = os.path.join(OUT_DIR, "pe_late_sample.csv")
-pe_late_sampled.to_csv(out_path, index=False)
-print(f"  Sampled:  {len(pe_late_sampled):,} rows -> {out_path}")
+pe_late_path = os.path.join(RAW_DIR, "pe_late_estimates.csv")
+if os.path.exists(pe_late_path):
+    print("Loading pe_late_estimates.csv...")
+    pe_late = pd.read_csv(pe_late_path)
+    print(f"  Original: {len(pe_late):,} rows")
+    pe_late_sampled = pe_late.sample(n=min(10000, len(pe_late)), random_state=42)
+    out_path = os.path.join(OUT_DIR, "pe_late_sample.csv")
+    pe_late_sampled.to_csv(out_path, index=False)
+    print(f"  Sampled:  {len(pe_late_sampled):,} rows -> {out_path}")
+else:
+    print("Skipping pe_late_estimates.csv (not found)")
 
 # 5. Strategy decile uplift (section 3.2) - derived from uplift curves
 print("Computing strategy decile uplift from uplift_curves_comparison_sample.csv...")
