@@ -126,17 +126,18 @@ st.markdown(
 st.markdown("")
 col1, col2, col3 = st.columns(3)
 with col1:
-    styled_metric("Mean LATE", "2.86pp", "24× the 0.12pp ITT")
+    styled_metric("Overall LATE (2SLS)", "2.86pp", "24× the 0.12pp ITT")
 with col2:
-    styled_metric("Min LATE", "-7pp", "some users hurt by ads")
+    styled_metric("Min LATE(X)", "-7pp", "some users hurt by ads")
 with col3:
-    styled_metric("Max LATE", "48pp", "highly responsive segment")
+    styled_metric("Max LATE(X)", "48pp", "highly responsive segment")
 
 st.markdown(
-    "The range of LATE is massive. Mean LATE is 2.86pp, 24 times larger than the 0.12pp ITT "
+    "The overall LATE, estimated by 2SLS, is 2.86pp, 24 times larger than the 0.12pp ITT "
     "effect. This shows how much non-compliance dilutes the aggregate signal. The ITT averages "
     "across millions of users who never saw the ad. LATE isolates the effect on users who were "
-    "actually reached, revealing that ad responsiveness varies from -7pp to 48pp across users."
+    "actually reached. The per-user estimates LATE(X) average 2.71pp and vary from -7pp to "
+    "48pp, so ad responsiveness differs widely across users."
 )
 
 perf = rename_strategies(load("performance_comparison.csv"))

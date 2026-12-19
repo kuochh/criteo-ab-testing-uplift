@@ -28,7 +28,8 @@ See the [Reachability-Responsiveness Map](https://criteo-ab-testing.streamlit.ap
 |---|---|
 | X-Learner Qini | 0.1753 |
 | Top decile uplift | 0.77pp, about 6.7x the 0.115pp average ITT |
-| Mean LATE | 2.86pp, range -7pp to 48pp (24x the ITT) |
+| Overall LATE (2SLS) | 2.86pp (24x the ITT) |
+| Per-user LATE(X) | mean 2.71pp, range -7pp to 48pp |
 | P(E) alone | Qini 0.1668 (95% of CATE) |
 | P(E) x LATE(X) | Qini 0.1580 (90% of CATE) |
 
