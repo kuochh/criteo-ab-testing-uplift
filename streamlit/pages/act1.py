@@ -289,7 +289,7 @@ fig_dec.update_layout(
 st.plotly_chart(fig_dec, width="stretch")
 
 st.markdown(
-    "The top decile achieves 0.77pp uplift, 6.4 times the 0.12pp average ITT effect. "
+    "The top decile achieves 0.77pp uplift, about 6.7 times the 0.115pp average ITT effect. "
     "Every other decile falls below the ITT baseline, with the bottom decile at just 0.01pp. "
     "Only the top 10% outperforms random targeting. This means selective targeting can "
     "concentrate budget on the users who actually move the needle, rather than spreading it "

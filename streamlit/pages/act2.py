@@ -20,7 +20,7 @@ cate_pred = load("cate_predictions_test_sample.csv")
 learner_col = st.selectbox(
     "* Select Learner",
     ["x_cate", "s_cate", "t_cate", "r_cate"],
-    format_func=lambda x: x.replace("_cate", "-Learner").capitalize(),
+    format_func=lambda x: x[0].upper() + "-Learner",
     index=0,
 )
 
@@ -32,7 +32,7 @@ fig_hist = px.histogram(
 )
 fig_hist.update_layout(
     **PLOTLY_LAYOUT,  # pyright: ignore[reportArgumentType]
-    title=f"Distribution of CATE Scores ({learner_col.replace('_cate', '-Learner').capitalize()})",
+    title=f"Distribution of CATE Scores ({learner_col[0].upper()}-Learner)",
     xaxis_title="Predicted CATE",
     yaxis_title="Count",
     showlegend=False,
@@ -96,8 +96,8 @@ st.markdown(
     "All three users look identical to any CATE-based system. They would all receive the same bid "
     "in a real-time auction. But Alice is already easy to reach (80% reachability). She will likely "
     "see the ad even with a lower bid level, so overbidding wastes budget. Bob is nearly impossible "
-    "to reach (5% reachability) but converts at 10% when he does see the ad. He is worth paying a "
-    "premium for. Carol falls in between. Optimal bidding requires knowing *which mechanism* is "
+    "to reach (5% reachability), but when he does see the ad his conversion probability rises by "
+    "10 percentage points. He is worth paying a premium for. Carol falls in between. Optimal bidding requires knowing *which mechanism* is "
     "driving the score, not just the score itself."
 )
 
@@ -114,6 +114,14 @@ st.markdown(
 
 exp_model = load("exposure_model_details.csv").iloc[0]
 styled_metric("P(E) Model AUC", f"{exp_model['test_auc']:.3f}", "XGBoost classifier predicting ad exposure")
+
+st.caption(
+    f"P(E) is best read as a reachability score for ranking users, not as a literal probability. "
+    f"Exposure is rare, so the XGBoost models were trained with class weighting, which sharpens the "
+    f"ranking but inflates the predicted values: P(E) averages {exp_model['mean_p_exposure']:.0%}, while "
+    f"the actual exposure rate among treated users is 3.6%. CATE scores are inflated the same way. "
+    f"Rankings, correlations and Qini comparisons are unaffected."
+)
 
 # ── 2.4 CATE vs P(E) scatter ──────────────────────────────────────────
 st.divider()

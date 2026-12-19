@@ -273,7 +273,9 @@ st.markdown(
 
 st.markdown(
     "The optimal P(E) and LATE thresholds should be determined by business goals: maximize conversions, minimize cost per acquisition, "
-    "or hit a target ROI. The dataset does not include bid prices or conversion values, so we cannot compute those thresholds here."
+    "or hit a target ROI. The dataset does not include bid prices or conversion values, so we cannot compute those thresholds here. "
+    "P(E) is the reachability score from section 2.3, which runs higher than the true exposure rate, so read the P(E) threshold "
+    "as a relative cutoff rather than a literal probability."
 )
 
 st.markdown(
