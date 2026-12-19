@@ -85,7 +85,7 @@ example_data = pd.DataFrame({
     "CATE": [0.005, 0.005, 0.005],
     "P(E)": ["High (80%)", "Low (5%)", "Medium (25%)"],
     "LATE (Response)": ["Low (0.6%)", "High (10%)", "Medium (2%)"],
-    "Optimal Bid": ["Low — easy to reach", "High — hard to reach but responds well", "Medium"],
+    "Optimal Bid": ["Low (easy to reach)", "High (hard to reach but responds well)", "Medium"],
     "Mechanism": ["Reachability-driven", "Responsiveness-driven", "Balanced"],
 })
 
@@ -131,7 +131,7 @@ fig_scatter = px.scatter(
 )
 fig_scatter.update_layout(
     **PLOTLY_LAYOUT,  # pyright: ignore[reportArgumentType]
-    title=f"X-Learner CATE vs P(E) — Correlation: {decomp['cate_vs_pe']:.3f}",
+    title=f"X-Learner CATE vs P(E) (correlation: {decomp['cate_vs_pe']:.3f})",
     xaxis_title="P(Exposure | T=1, X)",
     yaxis_title="X-Learner CATE",
     showlegend=False,

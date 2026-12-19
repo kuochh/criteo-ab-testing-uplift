@@ -357,8 +357,8 @@ fig_quad.add_hline(y=late_threshold, line_dash="dash", line_color="#94a3b8")
 fig_quad.update_layout(
     **PLOTLY_LAYOUT,  # pyright: ignore[reportArgumentType]
     title="User Segments: Reachability vs Responsiveness",
-    xaxis_title="P(Exposure | T=1, X) — Reachability",
-    yaxis_title="LATE(X) — Responsiveness",
+    xaxis_title="Reachability: P(Exposure | T=1, X)",
+    yaxis_title="Responsiveness: LATE(X)",
     legend_title="Segment",
 )
 st.plotly_chart(fig_quad, width="stretch")
@@ -414,7 +414,7 @@ st.markdown(
     "cannot prove it improves ROI. The dataset does not include bid prices or conversion "
     "values, so we cannot test whether strategic bidding based on P(E) and LATE actually "
     "recovers the 10% ranking cost. The IV exclusion restriction is standard but fundamentally "
-    "untestable. And conversion is binary: a user who buys \$10 and a user who buys \$1,000 "
+    "untestable. And conversion is binary: a user who buys \\$10 and a user who buys \\$1,000 "
     "look identical to the model. Validating the business case would require an A/B test "
     "comparing CATE-based bidding against decomposition-based bidding with actual cost and "
     "revenue data."
